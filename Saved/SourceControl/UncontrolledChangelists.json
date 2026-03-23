@@ -1,0 +1,22 @@
+{
+	"version": 1,
+	"changelists": [
+		{
+			"guid": "00000000000000000000000000000000",
+			"description": "Default Uncontrolled Changelist",
+			"files": [
+				"C:/Users/vision/fork/VG/Content/EnterLevel.umap",
+				"C:/Users/vision/fork/VG/Content/Maps/EnterLevel.umap",
+				"C:/Users/vision/fork/VG/Content/Movies/zzzbg.uasset",
+				"C:/Users/vision/fork/VG/Content/Movies/MediaPlayerMain.uasset",
+				"C:/Users/vision/fork/VG/Content/Movies/MediaPlayerMain_Video.uasset",
+				"C:/Users/vision/fork/VG/Content/Blueprints/Widget/BP_MainMenu.uasset",
+				"C:/Users/vision/fork/VG/Content/Blueprints/Widget/BP_StoryGameWidget.uasset",
+				"C:/Users/vision/fork/VG/Content/Blueprints/Widget/BP_StoryWidgetController.uasset",
+				"C:/Users/vision/fork/VG/Content/Blueprints/Widget/BP_WEP_ChoiceButtonWidget.uasset",
+				"C:/Users/vision/fork/VG/Content/Blueprints/BP_VGGameMode.uasset",
+				"C:/Users/vision/fork/VG/Content/Blueprints/BP_VGGameState.uasset"
+			]
+		}
+	]
+}

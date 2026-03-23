@@ -1,0 +1,40 @@
+{
+  "Achievements": [
+    {
+      "AchievementID": "ACH_FIRST_MEETING",
+      "AchievementName": "初次相遇",
+      "Description": "第一次遇见艾米",
+      "IconPath": "/Game/Textures/Achievements/FirstMeeting",
+      "bIsUnlocked": false,
+      "bIsHidden": false,
+      "RequiredFlags": ["Met_Amy"]
+    },
+    {
+      "AchievementID": "ACH_SECRET_PATH",
+      "AchievementName": "隐藏路径",
+      "Description": "发现了游戏的隐藏内容",
+      "IconPath": "/Game/Textures/Achievements/SecretPath",
+      "bIsUnlocked": false,
+      "bIsHidden": true,
+      "RequiredFlags": ["Secret_Unlocked"]
+    },
+    {
+      "AchievementID": "ACH_REJECTED",
+      "AchievementName": "冷淡对待",
+      "Description": "拒绝了艾米的好意",
+      "IconPath": "/Game/Textures/Achievements/Rejected",
+      "bIsUnlocked": false,
+      "bIsHidden": false,
+      "RequiredFlags": ["Rejected_Amy"]
+    },
+    {
+      "AchievementID": "ACH_ALL_CHAPTERS",
+      "AchievementName": "全书完",
+      "Description": "完成所有章节",
+      "IconPath": "/Game/Textures/Achievements/AllChapters",
+      "bIsUnlocked": false,
+      "bIsHidden": false,
+      "RequiredFlags": ["Chapter_Completed"]
+    }
+  ]
+}

@@ -1,0 +1,988 @@
+{
+  "Scenes": [
+    {
+      "SceneID": "Scene_Intro",
+      "SceneName": "序章：新的开始",
+      "StartNodeID": "Node_Intro_001",
+      "Nodes": [
+        {
+          "NodeID": "Node_Intro_001",
+          "SceneID": "Scene_Intro",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "Dialogue": {
+            "SpeakerName": "旁白",
+            "DialogueText": "这是一个阳光明媚的早晨，你在校园里漫步。",
+            "DisplayDuration": 3.0
+          },
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": true,
+          "NodeDuration": 10.0,
+          "bIsVideoNode": true,
+          "Choices": [
+            {
+              "ChoiceText": "继续往前走",
+              "TargetNodeID": "Node_Intro_002",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 0,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            },
+            {
+              "ChoiceText": "停下来观察四周",
+              "TargetNodeID": "Node_Intro_003",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 1,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            }
+          ],
+          "Effects": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_Intro_002",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_Intro_002",
+          "SceneID": "Scene_Intro",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "Dialogue": {
+            "SpeakerName": "神秘少女",
+            "DialogueText": "你好！你是新来的转学生吗？",
+            "DisplayDuration": 4.0
+          },
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": true,
+          "NodeDuration": 5.0,
+          "bIsVideoNode": true,
+          "Interactions": [
+            {
+              "InteractionType": "Choice",
+              "TriggerTime": 3.0,
+              "InteractionDuration": 0.0,
+              "CustomData": "",
+              "bPauseVideoOnInteraction": true,
+              "bResumeVideoAfterInteraction": true,
+              "bAutoAdvanceAfterInteraction": true,
+              "TargetNodeID": ""
+            }
+          ],
+          "Choices": [
+            {
+              "ChoiceText": "是的，我是刚转来的",
+              "TargetNodeID": "Node_Intro_004",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 0,
+              "AffectionChanges": {
+                "Amy": 10
+              },
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            },
+            {
+              "ChoiceText": "你是谁？",
+              "TargetNodeID": "Node_Intro_005",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 1,
+              "AffectionChanges": {
+                "Amy": 5
+              },
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            }
+          ],
+          "Effects": [],
+          "Interactions": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_Intro_003",
+          "SceneID": "Scene_Intro",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "Dialogue": {
+            "SpeakerName": "旁白",
+            "DialogueText": "你仔细观察着周围的环境，发现这里很陌生。",
+            "DisplayDuration": 3.0
+          },
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Choices": [
+            {
+              "ChoiceText": "找人问路",
+              "TargetNodeID": "Node_Intro_002",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 0,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            },
+            {
+              "ChoiceText": "自己探索",
+              "TargetNodeID": "Node_Intro_006",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 1,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            }
+          ],
+          "Effects": [],
+          "Interactions": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_Intro_004",
+          "SceneID": "Scene_Intro",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Dialogue": {
+            "SpeakerName": "艾米",
+            "DialogueText": "太好了！欢迎加入我们学校！我是学生会的艾米。",
+            "DisplayDuration": 4.0
+          },
+          "Effects": [],
+          "TriggerFlags": ["Met_Amy"],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_Intro_007",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_Intro_005",
+          "SceneID": "Scene_Intro",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Dialogue": {
+            "SpeakerName": "艾米",
+            "DialogueText": "我是学生会的艾米，看你的表情应该是新来的吧？",
+            "DisplayDuration": 4.0
+          },
+          "Effects": [],
+          "TriggerFlags": ["Met_Amy"],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_Intro_004",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_Intro_006",
+          "SceneID": "Scene_Intro",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Dialogue": {
+            "SpeakerName": "旁白",
+            "DialogueText": "你在校园里探索了很久，终于找到了教学楼。",
+            "DisplayDuration": 4.0
+          },
+          "Effects": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_Intro_007",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_Intro_007",
+          "SceneID": "Scene_Intro",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Dialogue": {
+            "SpeakerName": "旁白",
+            "DialogueText": "新的校园生活即将开始，你将面临怎样的选择呢？",
+            "DisplayDuration": 4.0
+          },
+          "Effects": [],
+          "Interactions": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "",
+          "bIsEndingNode": true
+        }
+      ]
+    },
+    {
+      "SceneID": "Scene_Library",
+      "SceneName": "第一章：图书馆的秘密",
+      "StartNodeID": "Node_Lib_001",
+      "Nodes": [
+        {
+          "NodeID": "Node_Lib_001",
+          "SceneID": "Scene_Library",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "Dialogue": {
+            "SpeakerName": "旁白",
+            "DialogueText": "午后的图书馆很安静，你在这里看到了一本奇怪的书。",
+            "DisplayDuration": 4.0
+          },
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": true,
+          "NodeDuration": 8.0,
+          "bIsVideoNode": true,
+          "Interactions": [
+            {
+              "InteractionType": "Custom",
+              "TriggerTime": 1.0,
+              "InteractionDuration": 2.0,
+              "CustomData": "ShowBookHighlight",
+              "bPauseVideoOnInteraction": false,
+              "bResumeVideoAfterInteraction": false,
+              "bAutoAdvanceAfterInteraction": false,
+              "TargetNodeID": ""
+            },
+            {
+              "InteractionType": "Dialogue",
+              "TriggerTime": 3.0,
+              "InteractionDuration": 0.0,
+              "CustomData": "",
+              "bPauseVideoOnInteraction": true,
+              "bResumeVideoAfterInteraction": true,
+              "bAutoAdvanceAfterInteraction": false,
+              "TargetNodeID": ""
+            },
+            {
+              "InteractionType": "Choice",
+              "TriggerTime": 6.0,
+              "InteractionDuration": 0.0,
+              "CustomData": "",
+              "bPauseVideoOnInteraction": true,
+              "bResumeVideoAfterInteraction": true,
+              "bAutoAdvanceAfterInteraction": true,
+              "TargetNodeID": ""
+            }
+          ],
+          "Choices": [
+            {
+              "ChoiceText": "打开那本书",
+              "TargetNodeID": "Node_Lib_002",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 0,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            },
+            {
+              "ChoiceText": "离开图书馆",
+              "TargetNodeID": "Node_Lib_003",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 1,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            }
+          ],
+          "Effects": [],
+          "Interactions": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_Lib_002",
+          "SceneID": "Scene_Library",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Dialogue": {
+            "SpeakerName": "图书管理员",
+            "DialogueText": "同学，那本书不能随便看，那是禁书区的。",
+            "DisplayDuration": 4.0
+          },
+          "Effects": [],
+          "TriggerFlags": ["Found_Secret_Book"],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_Lib_004",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_Lib_003",
+          "SceneID": "Scene_Library",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Dialogue": {
+            "SpeakerName": "旁白",
+            "DialogueText": "你决定先回去，改天再来探索。",
+            "DisplayDuration": 3.0
+          },
+          "Effects": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_Lib_005",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_Lib_004",
+          "SceneID": "Scene_Library",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Dialogue": {
+            "SpeakerName": "旁白",
+            "DialogueText": "这本书似乎隐藏着某种秘密，你需要找到开启它的方法。",
+            "DisplayDuration": 4.0
+          },
+          "Choices": [
+            {
+              "ChoiceText": "询问管理员更多信息",
+              "TargetNodeID": "Node_Lib_006",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 0,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            },
+            {
+              "ChoiceText": "偷偷带走这本书",
+              "TargetNodeID": "Node_Lib_007",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 1,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            }
+          ],
+          "Effects": [],
+          "Interactions": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_Lib_005",
+          "SceneID": "Scene_Library",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Dialogue": {
+            "SpeakerName": "旁白",
+            "DialogueText": "图书馆的秘密暂时被搁置，新的冒险等待着你。",
+            "DisplayDuration": 3.0
+          },
+          "Effects": [],
+          "Interactions": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "",
+          "bIsEndingNode": true
+        },
+        {
+          "NodeID": "Node_Lib_006",
+          "SceneID": "Scene_Library",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Dialogue": {
+            "SpeakerName": "图书管理员",
+            "DialogueText": "这本书需要特定的钥匙才能打开，如果你真的想知道里面的秘密，可以去学生会的办公室看看。",
+            "DisplayDuration": 5.0
+          },
+          "Effects": [],
+          "TriggerFlags": ["Got_Key_Clue"],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_Lib_005",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_Lib_007",
+          "SceneID": "Scene_Library",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Dialogue": {
+            "SpeakerName": "旁白",
+            "DialogueText": "你把书藏在怀里，悄悄离开了图书馆。这可能会带来意想不到的后果...",
+            "DisplayDuration": 5.0
+          },
+          "Effects": [],
+          "TriggerFlags": ["Stole_Book"],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_Lib_005",
+          "bIsEndingNode": false
+        }
+      ]
+    },
+    {
+      "SceneID": "Scene_Video_Test",
+      "SceneName": "视频交互测试场景",
+      "StartNodeID": "Node_VT_001",
+      "Nodes": [
+        {
+          "NodeID": "Node_VT_001",
+          "SceneID": "Scene_Video_Test",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "Dialogue": {
+            "SpeakerName": "系统",
+            "DialogueText": "开始视频交互测试...",
+            "DisplayDuration": 2.0
+          },
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Effects": [],
+          "Interactions": [],
+          "Choices": [],
+          "Effects": [],
+          "Effects": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_VT_002",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_VT_002",
+          "SceneID": "Scene_Video_Test",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "Dialogue": {
+            "SpeakerName": "",
+            "DialogueText": "",
+            "DisplayDuration": 0.0
+          },
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": true,
+          "NodeDuration": 15.0,
+          "bIsVideoNode": true,
+          "Interactions": [
+            {
+              "InteractionType": "Dialogue",
+              "TriggerTime": 2.0,
+              "InteractionDuration": 0.0,
+              "CustomData": "",
+              "bPauseVideoOnInteraction": true,
+              "bResumeVideoAfterInteraction": true,
+              "bAutoAdvanceAfterInteraction": false,
+              "TargetNodeID": ""
+            },
+            {
+              "InteractionType": "Choice",
+              "TriggerTime": 5.0,
+              "InteractionDuration": 0.0,
+              "CustomData": "",
+              "bPauseVideoOnInteraction": true,
+              "bResumeVideoAfterInteraction": true,
+              "bAutoAdvanceAfterInteraction": false,
+              "TargetNodeID": ""
+            },
+            {
+              "InteractionType": "Custom",
+              "TriggerTime": 8.0,
+              "InteractionDuration": 0.0,
+              "CustomData": "ShowTutorialPopup",
+              "bPauseVideoOnInteraction": false,
+              "bResumeVideoAfterInteraction": false,
+              "bAutoAdvanceAfterInteraction": false,
+              "TargetNodeID": ""
+            },
+            {
+              "InteractionType": "Dialogue",
+              "TriggerTime": 12.0,
+              "InteractionDuration": 0.0,
+              "CustomData": "",
+              "bPauseVideoOnInteraction": true,
+              "bResumeVideoAfterInteraction": true,
+              "bAutoAdvanceAfterInteraction": true,
+              "TargetNodeID": ""
+            }
+          ],
+          "Choices": [
+            {
+              "ChoiceText": "暂停视频",
+              "TargetNodeID": "",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 0,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            },
+            {
+              "ChoiceText": "继续播放",
+              "TargetNodeID": "",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 1,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            }
+          ],
+          "Effects": [],
+          "Effects": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_VT_003",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_VT_003",
+          "SceneID": "Scene_Video_Test",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "Dialogue": {
+            "SpeakerName": "系统",
+            "DialogueText": "视频交互测试完成！",
+            "DisplayDuration": 3.0
+          },
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Choices": [
+            {
+              "ChoiceText": "重新测试",
+              "TargetNodeID": "Node_VT_001",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 0,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            },
+            {
+              "ChoiceText": "结束测试",
+              "TargetNodeID": "",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 1,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            }
+          ],
+          "Effects": [],
+          "Interactions": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "",
+          "bIsEndingNode": true
+        }
+      ]
+    },
+    {
+      "SceneID": "Scene_Multi_Interaction",
+      "SceneName": "多重交互测试",
+      "StartNodeID": "Node_MI_001",
+      "Nodes": [
+        {
+          "NodeID": "Node_MI_001",
+          "SceneID": "Scene_Multi_Interaction",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "Dialogue": {
+            "SpeakerName": "系统",
+            "DialogueText": "测试多重交互在同一节点的不同时间点触发。",
+            "DisplayDuration": 2.0
+          },
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 0.5,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": true,
+          "NodeDuration": 20.0,
+          "bIsVideoNode": true,
+          "Interactions": [
+            {
+              "InteractionType": "Custom",
+              "TriggerTime": 1.0,
+              "InteractionDuration": 0.0,
+              "CustomData": "Effect_FadeIn",
+              "bPauseVideoOnInteraction": false,
+              "bResumeVideoAfterInteraction": false,
+              "bAutoAdvanceAfterInteraction": false,
+              "TargetNodeID": ""
+            },
+            {
+              "InteractionType": "Dialogue",
+              "TriggerTime": 3.0,
+              "InteractionDuration": 0.0,
+              "CustomData": "",
+              "bPauseVideoOnInteraction": true,
+              "bResumeVideoAfterInteraction": true,
+              "bAutoAdvanceAfterInteraction": false,
+              "TargetNodeID": ""
+            },
+            {
+              "InteractionType": "Choice",
+              "TriggerTime": 6.0,
+              "InteractionDuration": 0.0,
+              "CustomData": "",
+              "bPauseVideoOnInteraction": true,
+              "bResumeVideoAfterInteraction": true,
+              "bAutoAdvanceAfterInteraction": false,
+              "TargetNodeID": ""
+            },
+            {
+              "InteractionType": "Custom",
+              "TriggerTime": 10.0,
+              "InteractionDuration": 0.0,
+              "CustomData": "Effect_ScreenShake",
+              "bPauseVideoOnInteraction": false,
+              "bResumeVideoAfterInteraction": false,
+              "bAutoAdvanceAfterInteraction": false,
+              "TargetNodeID": ""
+            },
+            {
+              "InteractionType": "Dialogue",
+              "TriggerTime": 13.0,
+              "InteractionDuration": 0.0,
+              "CustomData": "",
+              "bPauseVideoOnInteraction": true,
+              "bResumeVideoAfterInteraction": true,
+              "bAutoAdvanceAfterInteraction": false,
+              "TargetNodeID": ""
+            },
+            {
+              "InteractionType": "Choice",
+              "TriggerTime": 16.0,
+              "InteractionDuration": 0.0,
+              "CustomData": "",
+              "bPauseVideoOnInteraction": true,
+              "bResumeVideoAfterInteraction": true,
+              "bAutoAdvanceAfterInteraction": true,
+              "TargetNodeID": ""
+            }
+          ],
+          "Choices": [
+            {
+              "ChoiceText": "选项 A",
+              "TargetNodeID": "Node_MI_002",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 0,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            },
+            {
+              "ChoiceText": "选项 B",
+              "TargetNodeID": "Node_MI_003",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 1,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            }
+          ],
+          "Effects": [],
+          "Interactions": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_MI_002",
+          "SceneID": "Scene_Multi_Interaction",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Dialogue": {
+            "SpeakerName": "系统",
+            "DialogueText": "你选择了选项 A。",
+            "DisplayDuration": 2.0
+          },
+          "Effects": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_MI_004",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_MI_003",
+          "SceneID": "Scene_Multi_Interaction",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Dialogue": {
+            "SpeakerName": "系统",
+            "DialogueText": "你选择了选项 B。",
+            "DisplayDuration": 2.0
+          },
+          "Effects": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_MI_004",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_MI_004",
+          "SceneID": "Scene_Multi_Interaction",
+          "BackgroundImage": null,
+          "BackgroundMusic": null,
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": false,
+          "NodeDuration": 0.0,
+          "bIsVideoNode": false,
+          "Dialogue": {
+            "SpeakerName": "系统",
+            "DialogueText": "多重交互测试完成！",
+            "DisplayDuration": 2.0
+          },
+          "Effects": [],
+          "Interactions": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "",
+          "bIsEndingNode": true
+        }
+      ]
+    }
+  ]
+}

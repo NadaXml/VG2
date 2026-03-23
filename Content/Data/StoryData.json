@@ -1,0 +1,237 @@
+{
+  "Scenes": [
+    {
+      "SceneID": "Scene_001",
+      "SceneName": "第一章：初遇",
+      "StartNodeID": "Node_001",
+      "Nodes": [
+        {
+          "NodeID": "Node_001",
+          "SceneID": "Scene_001",
+          "Dialogue": {
+            "SpeakerName": "旁白",
+            "DialogueText": "这是一个阳光明媚的早晨，你在校园里漫步，突然听到有人叫你。",
+            "DisplayDuration": 5.0
+          },
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "Movies/zzz222.mp4",
+            "MediaSourcePath": "/Game/Movies/back1",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0, 
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": true,
+          "bIsVideoNode": true,
+          "NodeDuration": 5.0,
+          "Choices": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_002",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_002",
+          "SceneID": "Scene_001",
+          "Dialogue": {
+            "SpeakerName": "神秘少女",
+            "DialogueText": "你好！你是新来的转学生吗？我是学生会的艾米。",
+            "DisplayDuration": 4.0
+          },
+          "Choices": [
+            {
+              "ChoiceText": "是的，我是刚转来的",
+              "TargetNodeID": "Node_003",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 0,
+              "AffectionChanges": {
+                "Amy": 10
+              },
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            },
+            {
+              "ChoiceText": "关你什么事",
+              "TargetNodeID": "Node_004",
+              "TargetSceneID": "",
+              "TargetNodeIndex": 1,
+              "AffectionChanges": {
+                "Amy": -5
+              },
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            }
+          ],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_003",
+          "SceneID": "Scene_001",
+          "Dialogue": {
+            "SpeakerName": "艾米",
+            "DialogueText": "太好了！欢迎加入我们学校！我来带你参观一下吧。",
+            "DisplayDuration": 3.0
+          },
+          "Choices": [],
+          "TriggerFlags": ["Met_Amy"],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_005",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_004",
+          "SceneID": "Scene_001",
+          "Dialogue": {
+            "SpeakerName": "艾米",
+            "DialogueText": "抱歉打扰了...",
+            "DisplayDuration": 2.0
+          },
+          "Choices": [],
+          "TriggerFlags": ["Rejected_Amy"],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_005",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_005",
+          "SceneID": "Scene_001",
+          "Dialogue": {
+            "SpeakerName": "旁白",
+            "DialogueText": "新的校园生活即将开始，你将面临怎样的选择呢？",
+            "DisplayDuration": 4.0
+          },
+          "Choices": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "",
+          "bIsEndingNode": true
+        }
+      ]
+    },
+    {
+      "SceneID": "Scene_002",
+      "SceneName": "第二章：图书馆",
+      "StartNodeID": "Node_201",
+      "Nodes": [
+        {
+          "NodeID": "Node_201",
+          "SceneID": "Scene_002",
+          "Dialogue": {
+            "SpeakerName": "旁白",
+            "DialogueText": "午后的图书馆很安静，你在这里看到了一本奇怪的书。",
+            "DisplayDuration": 4.0
+          },
+          "Choices": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_202",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_202",
+          "SceneID": "Scene_002",
+          "Dialogue": {
+            "SpeakerName": "图书管理员",
+            "DialogueText": "同学，那本书不能随便看，那是禁书区的。",
+            "DisplayDuration": 3.0
+          },
+          "Choices": [
+            {
+              "ChoiceText": "抱歉，我不知道",
+              "TargetNodeID": "",
+              "TargetSceneID": "Scene_001",
+              "TargetNodeIndex": 0,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": []
+            },
+            {
+              "ChoiceText": "我想看看这本书",
+              "TargetNodeID": "",
+              "TargetSceneID": "Scene_001",
+              "TargetNodeIndex": 1,
+              "AffectionChanges": {},
+              "bIsEnabled": true,
+              "RequiredFlags": ["Met_Amy"]
+            }
+          ],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "",
+          "bIsEndingNode": false
+        }
+      ]
+    },
+    {
+      "SceneID": "Scene_Test_Video",
+      "SceneName": "视频测试场景",
+      "StartNodeID": "Node_Video_001",
+      "Nodes": [
+        {
+          "NodeID": "Node_Video_001",
+          "SceneID": "Scene_Test_Video",
+          "Dialogue": {
+            "SpeakerName": "系统",
+            "DialogueText": "即将播放测试视频...",
+            "DisplayDuration": 2.0
+          },
+          "Choices": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_Video_002",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_Video_002",
+          "SceneID": "Scene_Test_Video",
+          "Dialogue": {
+            "SpeakerName": "",
+            "DialogueText": "",
+            "DisplayDuration": 0.0
+          },
+          "VideoData": {
+            "PlayerType": "VideoPlayer",
+            "VideoPath": "Movies/test_video.mp4",
+            "MediaSourcePath": "",
+            "BinkVideoPath": "",
+            "bLoop": false,
+            "bAutoPlay": true,
+            "Volume": 1.0,
+            "StartTime": 0.0,
+            "bMaintainAspectRatio": true,
+            "bFullScreen": false
+          },
+          "bHasVideo": true,
+          "bIsVideoNode": true,
+          "NodeDuration": 30.0,
+          "Choices": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "Node_Video_003",
+          "bIsEndingNode": false
+        },
+        {
+          "NodeID": "Node_Video_003",
+          "SceneID": "Scene_Test_Video",
+          "Dialogue": {
+            "SpeakerName": "系统",
+            "DialogueText": "视频播放测试完成。",
+            "DisplayDuration": 3.0
+          },
+          "Choices": [],
+          "TriggerFlags": [],
+          "RemoveFlags": [],
+          "NextNodeID": "",
+          "bIsEndingNode": true
+        }
+      ]
+    }
+  ]
+}
