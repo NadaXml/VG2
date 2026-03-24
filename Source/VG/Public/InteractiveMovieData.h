@@ -179,6 +179,79 @@ struct FEffectEvent
 };
 
 /**
+ * 交互类型枚举
+ */
+UENUM(BlueprintType)
+enum class EInteractionType : uint8
+{
+	// 对话交互
+	Dialogue UMETA(DisplayName = "Dialogue"),
+	// 选择交互
+	Choice UMETA(DisplayName = "Choice"),
+	// 自定义交互
+	Custom UMETA(DisplayName = "Custom")
+};
+
+/**
+ * 视频交互事件数据结构
+ * 用于在视频播放的特定时刻触发交互
+ */
+USTRUCT(BlueprintType)
+struct FVideoInteraction
+{
+	GENERATED_BODY()
+
+	// 交互类型
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Video Interaction")
+	EInteractionType InteractionType;
+
+	// 触发时间（秒）
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Video Interaction")
+	float TriggerTime;
+
+	// 交互持续时间（秒）
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Video Interaction")
+	float InteractionDuration;
+
+	// 自定义数据（用于 Custom 类型）
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Video Interaction")
+	FString CustomData;
+
+	// 是否在交互时暂停视频
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Video Interaction")
+	bool bPauseVideoOnInteraction;
+
+	// 交互后是否恢复视频播放
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Video Interaction")
+	bool bResumeVideoAfterInteraction;
+
+	// 交互后是否自动推进到下一节点
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Video Interaction")
+	bool bAutoAdvanceAfterInteraction;
+
+	// 目标节点ID（用于交互后的跳转）
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Video Interaction")
+	FString TargetNodeID;
+
+	// Choice 类型：关联的 Choices 数组索引（-1 表示使用所有 Choices）
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Video Interaction")
+	int32 ChoiceIndex;
+
+	FVideoInteraction()
+		: InteractionType(EInteractionType::Dialogue)
+		, TriggerTime(0.0f)
+		, InteractionDuration(0.0f)
+		, CustomData(TEXT(""))
+		, bPauseVideoOnInteraction(true)
+		, bResumeVideoAfterInteraction(true)
+		, bAutoAdvanceAfterInteraction(false)
+		, TargetNodeID(TEXT(""))
+		, ChoiceIndex(-1)
+	{
+	}
+};
+
+/**
  * 剧情节点数据结构
  */
 USTRUCT(BlueprintType)
@@ -209,6 +282,10 @@ struct FStoryNode
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Story")
 	TArray<FEffectEvent> Effects;
+
+	// 视频交互事件数组（用于视频播放时的交互触发）
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Story")
+	TArray<FVideoInteraction> Interactions;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Story")
 	class USoundBase* BackgroundMusic;
@@ -475,5 +552,26 @@ namespace StoryDataHelper
 	{
 		if (Str == TEXT("BinkVideo")) return EVideoPlayerType::BinkVideo;
 		return EVideoPlayerType::VideoPlayer;
+	}
+
+	// 交互类型枚举转字符串
+	inline FString InteractionTypeToString(EInteractionType Type)
+	{
+		switch (Type)
+		{
+		case EInteractionType::Dialogue: return TEXT("Dialogue");
+		case EInteractionType::Choice: return TEXT("Choice");
+		case EInteractionType::Custom: return TEXT("Custom");
+		default: return TEXT("Dialogue");
+		}
+	}
+
+	// 字符串转交互类型枚举
+	inline EInteractionType StringToInteractionType(const FString& Str)
+	{
+		if (Str == TEXT("Dialogue")) return EInteractionType::Dialogue;
+		if (Str == TEXT("Choice")) return EInteractionType::Choice;
+		if (Str == TEXT("Custom")) return EInteractionType::Custom;
+		return EInteractionType::Dialogue;
 	}
 }

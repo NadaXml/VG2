@@ -17,6 +17,8 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnEffectTriggered, FEffectEvent, Ef
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnVideoStarted, FVideoData, VideoData);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnVideoFinished);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnVideoProgress, float, Progress);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnVideoInteractionTriggered, FVideoInteraction, Interaction);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnVideoChoiceAvailable);
 
 /**
  * 故事管理器
@@ -120,6 +122,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Story|Video")
 	float GetVideoProgress() const;
 
+	// 获取视频当前播放时间（秒）
+	UFUNCTION(BlueprintCallable, Category = "Story|Video")
+	float GetVideoTimeInSeconds() const;
+
 	// 设置视频播放器组件（供蓝图绑定）
 	UFUNCTION(BlueprintCallable, Category = "Story|Video")
 	void SetMediaPlayer(class UMediaPlayer* InMediaPlayer);
@@ -135,6 +141,14 @@ public:
 	// 清除所有注册的媒体源
 	UFUNCTION(BlueprintCallable, Category = "Story|Video")
 	void ClearVideoMediaSources();
+
+	// 完成交互并继续视频播放
+	UFUNCTION(BlueprintCallable, Category = "Story|Video")
+	void CompleteInteractionAndResumeVideo(int32 InteractionIndex);
+
+	// 处理视频中的选择
+	UFUNCTION(BlueprintCallable, Category = "Story|Video")
+	bool HandleVideoChoice(int32 ChoiceIndex, int32 InteractionIndex);
 
 public:
 	// 事件：节点改变
@@ -170,6 +184,14 @@ public:
 	// 事件：视频进度更新
 	UPROPERTY(BlueprintAssignable, Category = "Story Events|Video")
 	FOnVideoProgress OnVideoProgress;
+
+	// 事件：视频交互触发
+	UPROPERTY(BlueprintAssignable, Category = "Story Events|Video")
+	FOnVideoInteractionTriggered OnVideoInteractionTriggered;
+
+	// 事件：视频中的选择可用
+	UPROPERTY(BlueprintAssignable, Category = "Story Events|Video")
+	FOnVideoChoiceAvailable OnVideoChoiceAvailable;
 
 protected:
 	// 当前节点数据
@@ -210,6 +232,20 @@ protected:
 	UPROPERTY()
 	TMap<FString, class UFileMediaSource*> VideoMediaSourceMap;
 
+	// ========== 视频交互相关 ==========
+
+	// 当前已触发的交互索引
+	UPROPERTY()
+	TArray<int32> TriggeredInteractions;
+
+	// 视频是否因交互而暂停
+	UPROPERTY()
+	bool bIsPausedByInteraction;
+
+	// 当前视频交互索引（用于视频中的选择）
+	UPROPERTY()
+	int32 CurrentVideoInteractionIndex;
+
 protected:
 	// 处理节点逻辑
 	void ProcessNode(const FStoryNode& Node);
@@ -248,4 +284,23 @@ protected:
 
 	// 停止视频进度追踪
 	void StopVideoProgressTracking();
+
+	// ========== 视频交互相关方法 ==========
+
+	// 检查并触发交互
+	void CheckAndTriggerInteractions(float VideoTime);
+
+	// 触发交互
+	void TriggerInteraction(int32 InteractionIndex);
+
+	// 恢复因交互暂停的视频
+	void ResumeVideoAfterInteraction();
+
+	// 处理交互自动推进回调
+	UFUNCTION()
+	void HandleInteractionAutoAdvance();
+
+	// 获取视频交互的选择项
+	UFUNCTION(BlueprintCallable, Category = "Story|Video")
+	TArray<FChoiceOption> GetVideoInteractionChoices(int32 InteractionIndex) const;
 };

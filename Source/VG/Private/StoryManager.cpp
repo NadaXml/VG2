@@ -19,6 +19,10 @@ AStoryManager::AStoryManager()
 	// 初始化视频相关变量
 	MediaPlayer = nullptr;
 	bIsVideoPlaying = false;
+
+	// 初始化交互相关变量
+	bIsPausedByInteraction = false;
+	CurrentVideoInteractionIndex = -1;
 }
 
 void AStoryManager::BeginPlay()
@@ -275,6 +279,11 @@ void AStoryManager::ProcessNode(const FStoryNode& Node)
 	// 检查是否有视频需要播放
 	if (Node.bHasVideo && Node.bIsVideoNode)
 	{
+		// 清除之前的交互触发记录
+		TriggeredInteractions.Empty();
+		bIsPausedByInteraction = false;
+		CurrentVideoInteractionIndex = -1;
+
 		PlayNodeVideo();
 	}
 	// 检查是否有可用选择
@@ -560,6 +569,9 @@ void AStoryManager::OnVideoProgressUpdate()
 		float Progress = GetVideoProgress();
 		OnVideoProgress.Broadcast(Progress);
 
+		// 检查并触发交互
+		CheckAndTriggerInteractions(GetVideoTimeInSeconds());
+
 		// 检查视频是否播放完成
 		if (Progress >= 0.99f && !MediaPlayer->IsLooping())
 		{
@@ -589,4 +601,271 @@ void AStoryManager::StopVideoProgressTracking()
 	{
 		GetWorld()->GetTimerManager().ClearTimer(VideoProgressTimerHandle);
 	}
+}
+
+// ========== 视频交互功能实现 ==========
+
+float AStoryManager::GetVideoTimeInSeconds() const
+{
+	if (MediaPlayer && bIsVideoPlaying)
+	{
+		FTimespan Duration = MediaPlayer->GetDuration();
+		FTimespan CurrentTime = MediaPlayer->GetTime();
+
+		float DurationSeconds = Duration.GetTotalSeconds();
+		float CurrentSeconds = CurrentTime.GetTotalSeconds();
+
+		if (DurationSeconds > 0.0f)
+		{
+			return CurrentSeconds;
+		}
+	}
+
+	return 0.0f;
+}
+
+void AStoryManager::CheckAndTriggerInteractions(float VideoTime)
+{
+	if (!bIsVideoPlaying || bIsPausedByInteraction)
+	{
+		return;
+	}
+
+	// 检查当前节点的所有交互
+	for (int32 i = 0; i < CurrentNode.Interactions.Num(); ++i)
+	{
+		const FVideoInteraction& Interaction = CurrentNode.Interactions[i];
+
+		// 跳过已触发的交互
+		if (TriggeredInteractions.Contains(i))
+		{
+			continue;
+		}
+
+		// 检查是否到达触发时间
+		if (VideoTime >= Interaction.TriggerTime)
+		{
+			TriggerInteraction(i);
+		}
+	}
+}
+
+void AStoryManager::TriggerInteraction(int32 InteractionIndex)
+{
+	if (InteractionIndex < 0 || InteractionIndex >= CurrentNode.Interactions.Num())
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Invalid interaction index: %d"), InteractionIndex);
+		return;
+	}
+
+	const FVideoInteraction& Interaction = CurrentNode.Interactions[InteractionIndex];
+
+	// 标记为已触发
+	TriggeredInteractions.Add(InteractionIndex);
+
+	// 广播交互触发事件
+	OnVideoInteractionTriggered.Broadcast(Interaction);
+
+	// 处理不同类型的交互
+	switch (Interaction.InteractionType)
+	{
+	case EInteractionType::Dialogue:
+		// 对话交互：暂停视频并显示对话框
+		if (Interaction.bPauseVideoOnInteraction)
+		{
+			PauseVideo();
+			bIsPausedByInteraction = true;
+		}
+		UE_LOG(LogTemp, Log, TEXT("Video Dialogue interaction triggered at time: %.2f"), Interaction.TriggerTime);
+		break;
+
+	case EInteractionType::Choice:
+		// 选择交互：暂停视频并广播选择可用事件
+		if (Interaction.bPauseVideoOnInteraction)
+		{
+			PauseVideo();
+			bIsPausedByInteraction = true;
+		}
+		CurrentVideoInteractionIndex = InteractionIndex;
+		OnVideoChoiceAvailable.Broadcast();
+		UE_LOG(LogTemp, Log, TEXT("Video Choice interaction triggered at time: %.2f"), Interaction.TriggerTime);
+		break;
+
+	case EInteractionType::Custom:
+		// 自定义交互
+		if (Interaction.bPauseVideoOnInteraction)
+		{
+			PauseVideo();
+			bIsPausedByInteraction = true;
+		}
+		UE_LOG(LogTemp, Log, TEXT("Video Custom interaction triggered at time: %.2f, Data: %s"), Interaction.TriggerTime, *Interaction.CustomData);
+		break;
+	}
+
+	// 如果交互后自动推进（非 Choice 类型，Choice 类型需要玩家选择后推进）
+	if (Interaction.bAutoAdvanceAfterInteraction && Interaction.InteractionType != EInteractionType::Choice && !Interaction.TargetNodeID.IsEmpty())
+	{
+		// 延迟跳转到目标节点
+		float Delay = Interaction.InteractionDuration > 0.0f ? Interaction.InteractionDuration : 0.5f;
+		GetWorld()->GetTimerManager().SetTimer(
+			AutoPlayTimerHandle,
+			this,
+			&AStoryManager::HandleInteractionAutoAdvance,
+			Delay,
+			false
+		);
+	}
+}
+
+void AStoryManager::CompleteInteractionAndResumeVideo(int32 InteractionIndex)
+{
+	if (InteractionIndex < 0 || InteractionIndex >= CurrentNode.Interactions.Num())
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Invalid interaction index: %d"), InteractionIndex);
+		return;
+	}
+
+	const FVideoInteraction& Interaction = CurrentNode.Interactions[InteractionIndex];
+
+	// 如果设置了自动推进且指定了目标节点
+	if (Interaction.bAutoAdvanceAfterInteraction && !Interaction.TargetNodeID.IsEmpty())
+	{
+		JumpToNode(Interaction.TargetNodeID);
+		return;
+	}
+
+	// 否则恢复视频播放
+	ResumeVideoAfterInteraction();
+}
+
+void AStoryManager::ResumeVideoAfterInteraction()
+{
+	if (bIsPausedByInteraction)
+	{
+		ResumeVideo();
+		bIsPausedByInteraction = false;
+		UE_LOG(LogTemp, Log, TEXT("Video resumed after interaction"));
+	}
+}
+
+void AStoryManager::HandleInteractionAutoAdvance()
+{
+	// 查找最近的交互目标
+	for (int32 i = 0; i < CurrentNode.Interactions.Num(); ++i)
+	{
+		if (TriggeredInteractions.Contains(i))
+		{
+			const FVideoInteraction& Interaction = CurrentNode.Interactions[i];
+			if (Interaction.bAutoAdvanceAfterInteraction && !Interaction.TargetNodeID.IsEmpty())
+			{
+				JumpToNode(Interaction.TargetNodeID);
+				return;
+			}
+		}
+	}
+}
+
+TArray<FChoiceOption> AStoryManager::GetVideoInteractionChoices(int32 InteractionIndex) const
+{
+	TArray<FChoiceOption> Choices;
+
+	if (InteractionIndex < 0 || InteractionIndex >= CurrentNode.Interactions.Num())
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Invalid interaction index: %d"), InteractionIndex);
+		return Choices;
+	}
+
+	const FVideoInteraction& Interaction = CurrentNode.Interactions[InteractionIndex];
+
+	if (Interaction.InteractionType != EInteractionType::Choice)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Interaction is not a Choice type"));
+		return Choices;
+	}
+
+	// 根据交互的 ChoiceIndex 返回对应的选择项
+	if (Interaction.ChoiceIndex >= 0)
+	{
+		// 返回特定索引的选择
+		if (Interaction.ChoiceIndex < CurrentNode.Choices.Num())
+		{
+			Choices.Add(CurrentNode.Choices[Interaction.ChoiceIndex]);
+		}
+	}
+	else
+	{
+		// 返回所有可用选择
+		for (const FChoiceOption& Choice : CurrentNode.Choices)
+		{
+			if (IsChoiceAvailable(Choice))
+			{
+				Choices.Add(Choice);
+			}
+		}
+	}
+
+	return Choices;
+}
+
+bool AStoryManager::HandleVideoChoice(int32 ChoiceIndex, int32 InteractionIndex)
+{
+	// 如果交互索引有效，使用指定的交互；否则使用当前视频交互
+	int32 TargetInteractionIndex = (InteractionIndex >= 0) ? InteractionIndex : CurrentVideoInteractionIndex;
+
+	if (TargetInteractionIndex < 0 || TargetInteractionIndex >= CurrentNode.Interactions.Num())
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Invalid interaction index: %d"), TargetInteractionIndex);
+		return false;
+	}
+
+	const FVideoInteraction& Interaction = CurrentNode.Interactions[TargetInteractionIndex];
+
+	// 获取可用选择
+	TArray<FChoiceOption> AvailableChoices = GetVideoInteractionChoices(TargetInteractionIndex);
+	if (ChoiceIndex < 0 || ChoiceIndex >= AvailableChoices.Num())
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Invalid choice index: %d"), ChoiceIndex);
+		return false;
+	}
+
+	const FChoiceOption& Choice = AvailableChoices[ChoiceIndex];
+
+	// 应用好感度变化
+	UInteractiveMovieGameInstance* GameInstance = Cast<UInteractiveMovieGameInstance>(GetGameInstance());
+	if (GameInstance && GameInstance->GetGameStateManager())
+	{
+		UGameStateManager* StateManager = GameInstance->GetGameStateManager();
+
+		for (const auto& AffectionPair : Choice.AffectionChanges)
+		{
+			StateManager->AddAffection(AffectionPair.Key, AffectionPair.Value);
+		}
+	}
+
+	// 如果交互设置了自动推进且指定了目标节点，则跳转到目标节点
+	if (Interaction.bAutoAdvanceAfterInteraction && !Interaction.TargetNodeID.IsEmpty())
+	{
+		JumpToNode(Interaction.TargetNodeID);
+		return true;
+	}
+
+	// 否则检查 Choice 自身的目标
+	if (!Choice.TargetNodeID.IsEmpty())
+	{
+		JumpToNode(Choice.TargetNodeID);
+		return true;
+	}
+	else if (!Choice.TargetSceneID.IsEmpty())
+	{
+		return StartScene(Choice.TargetSceneID);
+	}
+
+	// 如果没有目标节点，恢复视频播放
+	if (Interaction.bResumeVideoAfterInteraction)
+	{
+		ResumeVideoAfterInteraction();
+	}
+
+	UE_LOG(LogTemp, Log, TEXT("Video choice handled: %s"), *Choice.ChoiceText);
+	return true;
 }

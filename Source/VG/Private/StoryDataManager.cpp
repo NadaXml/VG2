@@ -97,6 +97,28 @@ bool UStoryDataManager::LoadStoryData(const FString& FilePath)
 					}
 				}
 
+				// 处理 Interactions 数组中的枚举类型
+				const TArray<TSharedPtr<FJsonValue>>* InteractionsArrayPtr = nullptr;
+				if (NodeObj->TryGetArrayField(TEXT("Interactions"), InteractionsArrayPtr))
+				{
+					Node.Interactions.Empty();
+					for (const auto& InteractionValue : *InteractionsArrayPtr)
+					{
+						TSharedPtr<FJsonObject> InteractionObj = InteractionValue->AsObject();
+						FVideoInteraction Interaction;
+						FJsonObjectConverter::JsonObjectToUStruct(InteractionObj.ToSharedRef(), FVideoInteraction::StaticStruct(), &Interaction);
+
+						// 枚举字符串转换
+						FString InteractionTypeStr;
+						if (InteractionObj->TryGetStringField(TEXT("InteractionType"), InteractionTypeStr))
+						{
+							Interaction.InteractionType = StoryDataHelper::StringToInteractionType(InteractionTypeStr);
+						}
+
+						Node.Interactions.Add(Interaction);
+					}
+				}
+
 				Scene.Nodes.Add(Node);
 				NodeIndex.Add(Node.NodeID, Node);
 			}
@@ -153,6 +175,20 @@ bool UStoryDataManager::SaveStoryData(const FString& FilePath)
 
 			// 更新节点中的 VideoData
 			NodeObj->SetObjectField(TEXT("VideoData"), VideoDataObj);
+
+			// 处理 Interactions 数组中的枚举类型
+			TArray<TSharedPtr<FJsonValue>> InteractionsArray;
+			for (const FVideoInteraction& Interaction : Node.Interactions)
+			{
+				TSharedPtr<FJsonObject> InteractionObj = MakeShareable(new FJsonObject);
+				FJsonObjectConverter::UStructToJsonObject(FVideoInteraction::StaticStruct(), &const_cast<FVideoInteraction&>(Interaction), InteractionObj.ToSharedRef(), 0, 0);
+
+				// 覆盖枚举字段为字符串
+				InteractionObj->SetStringField(TEXT("InteractionType"), StoryDataHelper::InteractionTypeToString(Interaction.InteractionType));
+
+				InteractionsArray.Add(MakeShareable(new FJsonValueObject(InteractionObj)));
+			}
+			NodeObj->SetArrayField(TEXT("Interactions"), InteractionsArray);
 
 			NodesArray.Add(MakeShareable(new FJsonValueObject(NodeObj)));
 		}
